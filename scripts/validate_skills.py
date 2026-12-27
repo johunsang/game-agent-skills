@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Validate game-agent-skills repository:
-1. All skills/*/SKILL.md have valid YAML frontmatter (name == folder, non-empty description).
+1. All 24 skills/*/SKILL.md have valid YAML frontmatter (name == folder, non-empty description).
 2. All relative markdown links in README*.md, CONTRIBUTING.md, docs/*.md, and skills/*/SKILL.md exist.
-3. No personal/private tokens or local paths leak into public files.
-4. All curated external repos appear in both English and Korean catalogs.
+3. No personal/private/lecture tokens or local paths leak into public files.
+4. All 46 curated external repos appear in README.md, README.ko.md, docs/SKILLS_CATALOG.en.md, and docs/SKILLS_CATALOG.ko.md.
 """
 
 from __future__ import annotations
 
-import os
 import re
 import sys
 from pathlib import Path
@@ -26,30 +25,58 @@ FORBIDDEN_PATTERNS = [
     "octopusman",
     "keke-game-dev",
     "FAL_KEY",
+    "game-development-study",
+    "강의",
+    "강연",
 ]
 
 EXPECTED_REPOS = [
+    # A. Core shared AI skills (6)
     "emilkowalski/skills",
     "pbakaus/impeccable",
     "petergyang/no-ai-slop",
     "achimala/dream-loop",
     "vercel-labs/agent-desktop",
     "morluto/rea",
+    # B. Game / Engine / Video / Cloud AI skills (6)
     "MengTo/Skills",
     "EpicGames/unreal-engine-skills-for-claude-code-plugin",
     "xikhar/pixelcore",
+    "heygen-com/hyperframes",
+    "cloudflare/skills",
+    "ChromeDevTools/chrome-devtools-mcp",
+    # C. 3D assets / animation / characters (6)
     "kevintngo/handcraft",
     "na-bey/gait-motion",
     "phongdaot/MocapAnything",
     "vibegameengine/mesh-2-hair",
     "azakhary/humanoit",
     "directed-games/charbaby",
+    # D. Web shaders / 3D / physics / motion (14)
     "MengTo/threeui",
     "DavidHDev/canvas-ui",
     "shader-effects-inc/shaders",
     "paper-design/shaders",
     "vercel-labs/vgpu",
     "lucasmarkes/hairline",
+    "mrdoob/three.js",
+    "pmndrs/react-three-fiber",
+    "pmndrs/drei",
+    "liabru/matter-js",
+    "darkroomengineering/lenis",
+    "shuding/cobe",
+    "vasturiano/globe.gl",
+    "tengbao/vanta",
+    # E. Game engines & multiplayer (8)
+    "godotengine/godot",
+    "bevyengine/bevy",
+    "phaserjs/phaser",
+    "pixijs/pixijs",
+    "BabylonJS/Babylon.js",
+    "colyseus/colyseus",
+    "excaliburjs/Excalibur",
+    "kaplayjs/kaplay",
+    # F. Reference-only / excluded (6)
     "gokayfem/conceptual-smooth-rigging",
     "scenario-labs/blender-plugin",
     "MengTo/kage",
@@ -89,8 +116,8 @@ def main() -> int:
     # 1. Validate skills/*/SKILL.md
     skills_dir = ROOT / "skills"
     skill_dirs = sorted(p for p in skills_dir.iterdir() if p.is_dir())
-    if not skill_dirs:
-        errors.append("No skill directories found under skills/")
+    if len(skill_dirs) != 24:
+        errors.append(f"Expected 24 skills under skills/, found {len(skill_dirs)}")
     for sdir in skill_dirs:
         md = sdir / "SKILL.md"
         if not md.is_file():
@@ -122,7 +149,7 @@ def main() -> int:
             if not resolved.exists():
                 errors.append(f"Broken link in {md.relative_to(ROOT)}: {target}")
 
-    # 3. Privacy / secret leak scan across all tracked-style files
+    # 3. Privacy / secret / lecture leak scan
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file():
             continue
@@ -136,14 +163,18 @@ def main() -> int:
             if pat.lower() in content.lower():
                 errors.append(f"Forbidden token '{pat}' in {path.relative_to(ROOT)}")
 
-    # 4. Bilingual catalog coverage check
-    en_cat = (ROOT / "docs/SKILLS_CATALOG.en.md").read_text(encoding="utf-8")
-    ko_cat = (ROOT / "docs/SKILLS_CATALOG.ko.md").read_text(encoding="utf-8")
-    for repo in EXPECTED_REPOS:
-        if repo.lower() not in en_cat.lower():
-            errors.append(f"Missing repo '{repo}' in docs/SKILLS_CATALOG.en.md")
-        if repo.lower() not in ko_cat.lower():
-            errors.append(f"Missing repo '{repo}' in docs/SKILLS_CATALOG.ko.md")
+    # 4. All 46 curated repos across READMEs + both catalogs
+    target_docs = [
+        "README.md",
+        "README.ko.md",
+        "docs/SKILLS_CATALOG.en.md",
+        "docs/SKILLS_CATALOG.ko.md",
+    ]
+    for doc in target_docs:
+        doc_text = (ROOT / doc).read_text(encoding="utf-8").lower()
+        for repo in EXPECTED_REPOS:
+            if repo.lower() not in doc_text:
+                errors.append(f"Missing repo '{repo}' in {doc}")
 
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} errors):")
@@ -153,7 +184,7 @@ def main() -> int:
 
     print(
         f"VALIDATION PASSED: {len(skill_dirs)} skills, {len(md_files)} markdown files, "
-        f"{len(EXPECTED_REPOS)} catalog repos verified, 0 privacy leaks."
+        f"{len(EXPECTED_REPOS)} repos verified across all 4 docs, 0 privacy/lecture leaks."
     )
     return 0
 

@@ -1,159 +1,139 @@
-# 외부 오픈소스 스킬 & 게임 개발 도구 큐레이션 목록
+# 외부 오픈소스 스킬 & 게임 개발 도구 상세 카탈로그 (46종)
 
 [English](SKILLS_CATALOG.en.md) | [한국어](SKILLS_CATALOG.ko.md) | [← README로 돌아가기](../README.ko.md)
 
-게임 개발자 누구나 안심하고 고를 수 있도록 **라이선스·용도·설치법·복사용 프롬프트**를 함께 정리한 공개 저장소 목록입니다.  
-GitHub 기준 확인일: **2026-12-28**.
+라이선스·용도·설치법을 직접 확인해 묶은 **46개 공개 저장소** 전체 목록입니다.  
+GitHub 확인일: **2026-12-28**.
 
-> **라이선스 신호등 읽는 법**  
-> - 🟢 **사용 가능**: `MIT`, `Apache-2.0`, `CC0` — 파는 게임에도 쓸 수 있습니다. 저작권 표시와 라이선스 원문을 함께 남기세요.  
-> - 🟡 **조건 확인**: `MIT + Commons Clause` 또는 학습 데이터 별도 조건이 있는 AI 모델 — 배포 전 제한 조건을 꼭 확인하세요.  
-> - 🔴 **넣지 말 것**: `GPL-3.0`, 사용권 없음, 재사용 금지, 미확인 — 구경·아이디어 참고 용도로만 봅니다.
+> **라이선스 신호등**  
+> - 🟢 **사용 가능**: `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `CC0` — 상업 게임 사용 가능 (저작권 표시·원문 보관)  
+> - 🟡 **조건 확인**: `MIT + Commons Clause` 또는 학습 데이터 별도 조건 AI 모델 — 배포 전 세부 조건 확인  
+> - 🔴 **넣지 말 것**: `GPL-3.0`, 사용권 없음, 재사용 금지, 미확인 — 구경·참고 전용
 
 ---
 
 ## 1. 공용 AI 에이전트 스킬 (6종)
 
-게임뿐 아니라 웹앱·문서·디자인 등 **어느 프로젝트에나 두루 쓸 수 있는** 범용 스킬입니다.
-
-### 1.1 Emil Kowalski Skills
-- **상태 / 사용권**: 🟢 `MIT`
-- **링크**: https://github.com/emilkowalski/skills
-- **추천 대상**: 버튼·메뉴·팝오버 움직임을 자연스럽게 설계하고 검수하고 싶은 분 (React/Expo 포함)
-- **설치**:
-  ```bash
-  npx skills@latest add emilkowalski/skills
-  # 개별 스킬만 설치:
-  # npx skills add https://github.com/emilkowalski/skills --skill emil-design-eng
-  ```
-- **그대로 복사해 쓰는 말**: `review-animations 기준으로 이 메뉴 컴포넌트의 애니메이션을 검수해서 Before / After / Why 표로 알려줘.`
-
-### 1.2 Impeccable
-- **상태 / 사용권**: 🟢 `Apache-2.0`
-- **링크**: https://github.com/pbakaus/impeccable · [웹사이트](https://impeccable.style)
-- **추천 대상**: AI가 만든 티가 나는 뻔한 프론트엔드 디자인(폰트·배색·여백·계층)을 고치고 싶은 분
-- **설치**:
-  ```bash
-  npx skills add pbakaus/impeccable
-  # 또는: npx impeccable install
-  ```
-- **그대로 복사해 쓰는 말**: `/impeccable init` → `/impeccable critique 랜딩 페이지` → `/impeccable polish 설정 화면`
-
-### 1.3 no-ai-slop
-- **상태 / 사용권**: 🟢 `MIT`
-- **링크**: https://github.com/petergyang/no-ai-slop
-- **추천 대상**: 스토어 소개문·개발일지·안내문에서 AI 특유의 과장·대비 구문(20여 패턴)을 깔끔히 빼고 싶은 분
-- **설치**:
-  ```bash
-  npx skills add petergyang/no-ai-slop --skill no-ai-slop --global --yes
-  ```
-- **그대로 복사해 쓰는 말**: `/no-ai-slop [초안 붙여넣기]` · 수정 없이 AI 티 여부만 점검: `/no-ai-slop is this slop? [초안 붙여넣기]`
-
-### 1.4 dream-loop
-- **상태 / 사용권**: 🟢 `MIT` *(참고: 목표 시안 생성 기능을 쓸 때는 외부 API 키가 필요할 수 있음)*
-- **링크**: https://github.com/achimala/dream-loop
-- **추천 대상**: 목표 그림 생성 → 씬 구현 → 비평 에이전트 스크린샷 비교를 반복해 3D/웹 그래픽 완성도를 끌어올리고 싶은 분
-- **설치**:
-  ```bash
-  npx -y skills add achimala/dream-loop
-  ```
-- **그대로 복사해 쓰는 말**: `Three.js로 아이소메트릭 판타지 신전 씬을 만들고 dream-loop로 비평 통과할 때까지 반복 개선해줘.`
-
-### 1.5 agent-desktop
-- **상태 / 사용권**: 🟢 `Apache-2.0`
-- **링크**: https://github.com/vercel-labs/agent-desktop
-- **추천 대상**: AI가 접근성 트리 기반으로 macOS·Windows·Linux 네이티브 앱 화면을 보고 클릭·입력·검증하게 하고 싶은 분
-- **설치**: 저장소 안내에 따라 CLI + 스킬 연동 (`npx skills add vercel-labs/agent-desktop`)
-- **그대로 복사해 쓰는 말**: `agent-desktop으로 앱 창을 스냅샷 찍고 Export 버튼을 눌러 다이얼로그가 열렸는지 확인해줘.`
-
-### 1.6 REA (`reverse-engineer-anything`)
-- **상태 / 사용권**: 🟢 `MIT`
-- **링크**: https://github.com/morluto/rea
-- **추천 대상**: 배포된 실행 파일·앱·Electron/JS 패키지의 실제 동작과 크래시 원인을 분석하고 싶은 분
-- **설치**: 스킬 설치 + MCP 연결 점검 (`npx -y rea-agents doctor --client <클라이언트>`)
-- **그대로 복사해 쓰는 말**: `REA로 이 패키징된 빌드를 분석해서 시작 직후 종료되는 원인을 찾아줘.`
+- **[emilkowalski/skills](https://github.com/emilkowalski/skills)** (🟢 `MIT`) — UI 모션·버튼 피드백·애니메이션 검수. 설치: `npx skills@latest add emilkowalski/skills`
+- **[pbakaus/impeccable](https://github.com/pbakaus/impeccable)** (🟢 `Apache-2.0`) — AI 티 나는 프론트엔드 디자인 감사·개선([웹](https://impeccable.style)). 설치: `npx skills add pbakaus/impeccable`
+- **[petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)** (🟢 `MIT`) — AI 글 버릇 20여 패턴 제거. 설치: `npx skills add petergyang/no-ai-slop --skill no-ai-slop --global --yes`
+- **[achimala/dream-loop](https://github.com/achimala/dream-loop)** (🟢 `MIT`) — 목표 시안 → 구현 → 비평 스크린샷 반복 루프. 설치: `npx -y skills add achimala/dream-loop`
+- **[vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)** (🟢 `Apache-2.0`) — 접근성 트리 기반 네이티브 데스크톱 앱 제어. 설치: `npx skills add vercel-labs/agent-desktop`
+- **[morluto/rea](https://github.com/morluto/rea)** (🟢 `MIT`) — 배포된 실행 파일·Electron/JS 패키지 역분석 및 버그 진단.
 
 ---
 
-## 2. 게임 · 창작 특화 에이전트 스킬 (3종)
+## 2. 게임 · 엔진 · 영상 · 클라우드 AI 스킬 (6종)
 
-| 이름 | 사용권 | 링크 | 설명 및 설치 |
+| 이름 | 사용권 | 링크 | 설명 |
 |---|---|---|---|
-| **MengTo/Skills** | 🟢 `MIT` | https://github.com/MengTo/Skills | 실사 실내, 전투 동작, 사계절, 농사, 소리, 랜딩 페이지, Three.js 등 작업 설명서 대규모 모음. 설치: `npx skills add mengto/skills` (개별: `--skill <이름>`). |
-| **Unreal Engine Skills** | 🟢 `MIT` | https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin | 에픽게임즈 공식 Claude Code 플러그인. 언리얼 편집기에서 배치·재질·효과 작업을 지시. |
-| **pixelcore** | 🟢 `MIT` | https://github.com/xikhar/pixelcore | 내장 WebGL2 엔진으로 조명·레이어가 살아있는 도트 게임·애니메이션·루프를 제작하는 스킬. 설치: `npx skills add xikhar/pixelcore -g`. |
+| **MengTo/Skills** | 🟢 `MIT` | https://github.com/MengTo/Skills | 전투·실사 실내·사계절·랜딩·3D 작업 설명서 모음 (`npx skills add mengto/skills`) |
+| **Unreal Engine Skills** | 🟢 `MIT` | https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin | 에픽게임즈 공식 Claude Code 언리얼 편집기 플러그인 |
+| **pixelcore** | 🟢 `MIT` | https://github.com/xikhar/pixelcore | 내장 WebGL2 도트 엔진 + AI 스킬 (`npx skills add xikhar/pixelcore -g`) |
+| **HyperFrames** | 🟢 `Apache-2.0` | https://github.com/heygen-com/hyperframes | HTML을 영상·트레일러·자막·모션 그래픽으로 렌더링 |
+| **Cloudflare Skills** | 🟢 `Apache-2.0` | https://github.com/cloudflare/skills | Workers·Durable Objects·D1·R2·Sandbox 공식 에이전트 스킬 |
+| **Chrome DevTools MCP** | 🟢 `BSD-3-Clause` | https://github.com/ChromeDevTools/chrome-devtools-mcp | 성능·LCP·접근성·메모리 누수 디버깅 MCP 도구 |
 
 ---
 
-## 3. 상업 게임용 오픈소스 3D 에셋 · 동작 · 인물 도구 (6종)
+## 3. 상업 게임용 3D 에셋 · 동작 · 인물 파이프라인 (6종)
 
-| 이름 | 사용권 | 링크 | 게임 활용처 및 주의점 |
+| 이름 | 사용권 | 링크 | 활용처 및 주의점 |
 |---|---|---|---|
-| **Handcraft** | 🟢 `MIT` | https://github.com/kevintngo/handcraft · [미리보기](https://kevintngo.github.io/handcraft/) | 양손 동작 64개(언리얼·블렌더·glTF). 도끼 쥐기, 문손잡이, 서랍, 밧줄, 상자 들기에 바로 활용. |
-| **Gait Motion** | 🟢 `MIT` | https://github.com/na-bey/gait-motion | 걷기·가볍게 뛰기·전환 곡선을 숫자로 만드는 파이썬 견본. 적/NPC 발 구름과 골반 높이 튜닝에 적합. |
-| **MoCapAnything V2** | 🟡 `MIT` *(데이터 주의)* | https://github.com/phongdaot/MocapAnything · [브라우저 체험](https://huggingface.co/spaces/kehong/MoCapAnythingV2) | 영상 1개에서 움직임을 뽑아 우리 뼈대에 맞춘 BVH로 내보냄. **아래 상업 사용 주의사항 필독.** |
-| **Mesh2Hair** | 🟢 `MIT` | https://github.com/vibegameengine/mesh-2-hair | 덩어리 머리 모양을 머리카락 가닥으로 변환. 가까이서 보는 주인공/NPC에 적합. |
-| **Humanoit** | 🟢 `MIT` | https://github.com/azakhary/humanoit · [열어보기](https://humanoit.dev/) | 얼굴·몸 빚기, 가닥 머리, 옷 제작 인물 편집기. NPC/감염자 가짓수 확장에 유용. |
-| **charbaby** | 🟢 `MIT` *(기본 몸 `CC0`)* | https://github.com/directed-games/charbaby | 사진 여러 장으로 뼈대 있는 실사 인물 생성(언리얼 내보내기 지원). 개발 중이라 사람 눈 검사 전 시험 용도로 권장. |
-
-> **MoCapAnything V2 상업 사용 주의사항**  
-> - 배경 지우기에 쓰는 `RMBG-1.4`는 BRIA의 별도 조건을 따르므로 **사용하지 않습니다**.  
-> - 동물 움직임 자료는 Truebones 조건을 따르므로 **사용하지 않습니다**.  
-> - 코드와 배포 모델은 MIT지만, 저자 설명상 동물 움직임에 Truebones 자료가 쓰였으므로 유료 게임에 넣기 전 상업 사용 조건을 한 번 더 확인하세요.
+| **Handcraft** | 🟢 `MIT` | https://github.com/kevintngo/handcraft | 양손 동작 64개(언리얼·블렌더·glTF) — 도구·문·밧줄·상자 |
+| **Gait Motion** | 🟢 `MIT` | https://github.com/na-bey/gait-motion | 걷기·뛰기·전환 곡선 생성 파이썬 견본 |
+| **MoCapAnything V2** | 🟡 `MIT` *(데이터 주의)* | https://github.com/phongdaot/MocapAnything | 영상 1개 → BVH 모캡. **`RMBG-1.4`·Truebones 제외, 출시 전 상업 조건 재확인** |
+| **Mesh2Hair** | 🟢 `MIT` | https://github.com/vibegameengine/mesh-2-hair | 덩어리 머리 모양을 머리카락 가닥으로 변환 |
+| **Humanoit** | 🟢 `MIT` | https://github.com/azakhary/humanoit | 얼굴·몸·가닥 머리·옷 인물 편집기 |
+| **charbaby** | 🟢 `MIT` *(기본 몸 `CC0`)* | https://github.com/directed-games/charbaby | 사진 여러 장으로 뼈대 있는 실사 인물 생성(개발 중, 눈 검사 필수) |
 
 ---
 
-## 4. 웹게임 UI · 셰이더 · 그래픽 부품 (7종)
+## 4. 웹 셰이더 · 3D · 물리 · 모션 라이브러리 (14종)
 
 | 이름 | 사용권 | 링크 | 내용 |
 |---|---|---|---|
-| **ThreeUI** | 🟢 `MIT` | https://github.com/MengTo/threeui · [보기](https://threeui.com) | Three.js 3D 웹 부품과 데모 모음. |
-| **Canvas UI** | 🟡 `MIT + Commons Clause` | https://github.com/DavidHDev/canvas-ui · [보기](https://canvasui.dev) | 실제 버튼·글자 위에 유리 깨짐·종이 벗겨짐 효과 적용. **완성된 게임 안에는 사용 가능, 부품 자체 판매는 불가.** |
-| **Shaders** | 🟢 `MIT` | https://github.com/shader-effects-inc/shaders | 무늬·유리·금속·빛 효과 부품 200여 개. |
-| **Paper Shaders** | 🟢 `Apache-2.0` | https://github.com/paper-design/shaders · [보기](https://shaders.paper.design) | 의존성 없이 가볍게 쓰는 배경 셰이더 효과. |
-| **vgpu** | 🟢 `MIT` | https://github.com/vercel-labs/vgpu | 같은 그래픽 코드를 브라우저와 서버에서 함께 실행. |
-| **Hairline** | 🟢 `MIT` | https://github.com/lucasmarkes/hairline · [보기](https://hairline.lucasmarkes.com) | 마우스 움직임에 반응하는 선 그림 효과. |
-| **pixelcore** | 🟢 `MIT` | https://github.com/xikhar/pixelcore | 내장 WebGL2 도트 엔진 + AI 스킬 (2절 중복 안내). |
+| **ThreeUI** | 🟢 `MIT` | https://github.com/MengTo/threeui | 3D 웹 UI 부품과 데모 모음 |
+| **Canvas UI** | 🟡 `MIT + Commons Clause` | https://github.com/DavidHDev/canvas-ui | 버튼·글자 위 유리 깨짐/종이 벗겨짐(완성 게임 사용 가능, 부품 판매 불가) |
+| **Shaders** | 🟢 `MIT` | https://github.com/shader-effects-inc/shaders | 무늬·유리·금속·빛 셰이더 부품 200여 개 |
+| **Paper Shaders** | 🟢 `Apache-2.0` | https://github.com/paper-design/shaders | 의존성 없는 가벼운 배경 셰이더 |
+| **vgpu** | 🟢 `MIT` | https://github.com/vercel-labs/vgpu | 브라우저·서버 공용 GPU 그래픽 코드 실행 |
+| **Hairline** | 🟢 `MIT` | https://github.com/lucasmarkes/hairline | 마우스 반응형 선 그림 캔버스 |
+| **Three.js** | 🟢 `MIT` | https://github.com/mrdoob/three.js | 웹 3D / WebGL / WebGPU 대표 표준 라이브러리 |
+| **React Three Fiber** | 🟢 `MIT` | https://github.com/pmndrs/react-three-fiber | React용 Three.js 렌더러 |
+| **Drei** | 🟢 `MIT` | https://github.com/pmndrs/drei | React Three Fiber 실전 헬퍼 모음 |
+| **Matter.js** | 🟢 `MIT` | https://github.com/liabru/matter-js | 웹용 2D 강체 물리 엔진 |
+| **Lenis** | 🟢 `MIT` | https://github.com/darkroomengineering/lenis | 인터랙티브 쇼케이스용 부드러운 스크롤 엔진 |
+| **cobe** | 🟢 `MIT` | https://github.com/shuding/cobe | 초경량 WebGL 지구본 시각화 |
+| **globe.gl** | 🟢 `MIT` | https://github.com/vasturiano/globe.gl | Three.js 기반 3D 지구본 데이터 레이어 |
+| **Vanta.js** | 🟢 `MIT` | https://github.com/tengbao/vanta | 애니메이션 WebGL 배경 효과 |
 
 ---
 
-## 5. 참고 전용 / 상업 게임에 넣지 말 것 (6종)
+## 5. 오픈소스 게임 엔진 & 멀티플레이 서버 (8종)
+
+| 이름 | 사용권 | 링크 | 내용 |
+|---|---|---|---|
+| **Godot** | 🟢 `MIT` | https://github.com/godotengine/godot | 대표적인 오픈소스 2D/3D 게임 엔진 |
+| **Bevy** | 🟢 `Apache-2.0` / `MIT` | https://github.com/bevyengine/bevy | Rust 기반 데이터 지향 ECS 게임 엔진 |
+| **Phaser** | 🟢 `MIT` | https://github.com/phaserjs/phaser | HTML5 2D 웹게임 프레임워크 |
+| **PixiJS** | 🟢 `MIT` | https://github.com/pixijs/pixijs | 고성능 2D WebGL/WebGPU 렌더러 |
+| **Babylon.js** | 🟢 `Apache-2.0` | https://github.com/BabylonJS/Babylon.js | 강력한 3D 웹게임·렌더링 엔진 |
+| **Colyseus** | 🟢 `MIT` | https://github.com/colyseus/colyseus | Node.js/TypeScript 권한 서버 멀티플레이 엔진 |
+| **Excalibur** | 🟢 `BSD-2-Clause` | https://github.com/excaliburjs/Excalibur | TypeScript 2D 게임 엔진 |
+| **KAPLAY** | 🟢 `MIT` | https://github.com/kaplayjs/kaplay | 가볍고 친근한 JS/TS 2D 게임 라이브러리 |
+
+---
+
+## 6. 참고 전용 / 상업 게임에 넣지 말 것 (6종)
 
 | 이름 | 상태 | 링크 | 제외 까닭 |
 |---|---|---|---|
-| **Conceptual Smooth Rigging** | 🔴 사용권 없음 | https://github.com/gokayfem/conceptual-smooth-rigging | 사용권 표시가 없어 개념만 참고합니다. |
-| **Scenario for Blender** | 🔴 `GPL-3.0` + 유료 | https://github.com/scenario-labs/blender-plugin | GPL-3.0 조건에 계정·유료 크레딧이 필요합니다. |
-| **Kage** | 🔴 사용권 없음 | https://github.com/MengTo/kage · [보기](https://mengto.github.io/kage/) | 사용권 표시가 없어 구경만 합니다. |
-| **Towers** | 🔴 재사용 금지 | https://github.com/MengTo/towers · [보기](https://mengto.github.io/towers) | 다시 쓸 권리를 주지 않는다고 명시되어 있습니다. |
-| **Sublevel Studio** | 🔴 재사용 금지 | https://github.com/MengTo/sublevel-studio · [보기](https://mengto.github.io/sublevel-studio) | 다시 쓸 권리를 주지 않는다고 명시되어 있습니다. |
-| **Motion Lab** | 🔴 사용권 미확인 | https://patch.gg/blendi/motion-lab | 사용권 원문을 확인하지 못했습니다. (MoCapAnything V2 주의사항 확인 후 대체 권장) |
-
-*공개 저장소를 찾지 못한 항목:* [Stageshow](https://benji.org/stageshow), [Sumiro](https://xikhar.github.io/sumiro).
+| **Conceptual Smooth Rigging** | 🔴 사용권 없음 | https://github.com/gokayfem/conceptual-smooth-rigging | 개념 참고만 (코드 복사 금지) |
+| **Scenario for Blender** | 🔴 `GPL-3.0` + 유료 | https://github.com/scenario-labs/blender-plugin | GPL-3.0 조건 + 계정/유료 크레딧 필요 |
+| **Kage** | 🔴 사용권 없음 | https://github.com/MengTo/kage | 구경·영감 참고용 |
+| **Towers** | 🔴 재사용 금지 | https://github.com/MengTo/towers | 재사용 불가 명시 |
+| **Sublevel Studio** | 🔴 재사용 금지 | https://github.com/MengTo/sublevel-studio | 재사용 불가 명시 |
+| **Motion Lab** | 🔴 사용권 미확인 | https://patch.gg/blendi/motion-lab | 라이선스 원문 미확인 |
 
 ---
 
-## 6. 별 수 & 마지막 수정일 (2026-12-28 조회)
+## 7. 별 수 스냅샷 (2026-12-28 조회)
 
-| 저장소 | 별 | 마지막 수정 |
+| 저장소 | 별 | 사용권 |
 |---|---:|---|
-| `emilkowalski/skills` | 68,706 | 2026-12-27 |
-| `vercel-labs/agent-desktop` | 29,655 | 2026-12-23 |
-| `petergyang/no-ai-slop` | 14,434 | 2026-12-25 |
-| `MengTo/Skills` | 14,351 | 2026-12-21 |
-| `azakhary/humanoit` | 8,241 | 2026-12-27 |
-| `shader-effects-inc/shaders` | 6,296 | 2026-12-25 |
-| `paper-design/shaders` | 4,303 | 2026-12-18 |
-| `xikhar/pixelcore` | 3,803 | 2026-12-27 |
-| `vercel-labs/vgpu` | 2,990 | 2026-12-24 |
-| `achimala/dream-loop` | 2,908 | 2026-12-02 |
-| `EpicGames/unreal-engine-skills-for-claude-code-plugin` | 2,270 | 2026-10-27 |
-| `scenario-labs/blender-plugin` | 2,114 | 2026-12-27 |
-| `MengTo/kage` | 1,830 | 2026-08-09 |
-| `vibegameengine/mesh-2-hair` | 605 | 2026-12-23 |
-| `phongdaot/MocapAnything` | 560 | 2026-09-04 |
-| `kevintngo/handcraft` | 534 | 2026-12-17 |
-| `directed-games/charbaby` | 432 | 2026-12-20 |
-| `gokayfem/conceptual-smooth-rigging` | 257 | 2026-12-25 |
-| `na-bey/gait-motion` | 229 | 2026-12-23 |
-| `MengTo/towers` | 150 | 2026-08-11 |
-| `MengTo/sublevel-studio` | 72 | 2026-09-03 |
+| `mrdoob/three.js` | 123,032 | `MIT` |
+| `godotengine/godot` | 123,011 | `MIT` |
+| `heygen-com/hyperframes` | 115,016 | `Apache-2.0` |
+| `emilkowalski/skills` | 68,706 | `MIT` |
+| `ChromeDevTools/chrome-devtools-mcp` | 64,859 | `BSD-3-Clause` |
+| `bevyengine/bevy` | 50,909 | `Apache-2.0` / `MIT` |
+| `pixijs/pixijs` | 49,365 | `MIT` |
+| `phaserjs/phaser` | 41,202 | `MIT` |
+| `pmndrs/react-three-fiber` | 34,724 | `MIT` |
+| `vercel-labs/agent-desktop` | 29,655 | `Apache-2.0` |
+| `BabylonJS/Babylon.js` | 26,836 | `Apache-2.0` |
+| `liabru/matter-js` | 18,846 | `MIT` |
+| `darkroomengineering/lenis` | 18,056 | `MIT` |
+| `petergyang/no-ai-slop` | 14,434 | `MIT` |
+| `MengTo/Skills` | 14,351 | `MIT` |
+| `pmndrs/drei` | 10,368 | `MIT` |
+| `azakhary/humanoit` | 8,241 | `MIT` |
+| `colyseus/colyseus` | 7,732 | `MIT` |
+| `tengbao/vanta` | 7,636 | `MIT` |
+| `shader-effects-inc/shaders` | 6,296 | `MIT` |
+| `shuding/cobe` | 6,163 | `MIT` |
+| `paper-design/shaders` | 4,303 | `Apache-2.0` |
+| `xikhar/pixelcore` | 3,803 | `MIT` |
+| `cloudflare/skills` | 3,800 | `Apache-2.0` |
+| `vasturiano/globe.gl` | 3,282 | `MIT` |
+| `vercel-labs/vgpu` | 2,990 | `MIT` |
+| `achimala/dream-loop` | 2,908 | `MIT` |
+| `excaliburjs/Excalibur` | 2,402 | `BSD-2-Clause` |
+| `EpicGames/unreal-engine-skills-for-claude-code-plugin` | 2,270 | `MIT` |
+| `kaplayjs/kaplay` | 1,862 | `MIT` |
+| `vibegameengine/mesh-2-hair` | 605 | `MIT` |
+| `phongdaot/MocapAnything` | 560 | `MIT` *(데이터 주의)* |
+| `kevintngo/handcraft` | 534 | `MIT` |
+| `directed-games/charbaby` | 432 | `MIT` *(기본 몸 `CC0`)* |
+| `na-bey/gait-motion` | 229 | `MIT` |
