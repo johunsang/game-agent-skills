@@ -1,11 +1,32 @@
+<div align="center">
+
 # 🎮 Game Agent Skills
 
-[English](README.md) | [한국어](README.ko.md)
+**Open-source, bilingual (English & 한국어) AI Agent Skills for game development**
 
-An open-source, **bilingual (English & Korean)** collection of reusable **AI Agent Skills** built specifically for game development — compatible with **Claude Code, Antigravity, Cursor, Codex, Gemini CLI**, and any agent that reads `SKILL.md` playbooks.
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](LICENSE)
+[![Built-in Skills](https://img.shields.io/badge/Built--in%20Skills-9-3b82f6.svg?style=flat-square)](#-built-in-game-agent-skills-9-original-mit-skills)
+[![Curated OSS](https://img.shields.io/badge/Curated%20OSS-27-f59e0b.svg?style=flat-square)](docs/SKILLS_CATALOG.en.md)
+[![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20한국어-8b5cf6.svg?style=flat-square)](README.ko.md)
+[![Agents](https://img.shields.io/badge/Agents-Claude%20Code%20%C2%B7%20Antigravity%20%C2%B7%20Cursor%20%C2%B7%20Codex-111827.svg?style=flat-square)](#-1-minute-quick-start)
 
+[**English**](README.md) · [**한국어 가이드**](README.ko.md) · [**External Catalog (EN)**](docs/SKILLS_CATALOG.en.md) · [**외부 목록 (KO)**](docs/SKILLS_CATALOG.ko.md) · [**Contributing**](CONTRIBUTING.md)
+
+</div>
+
+---
+
+> [!TIP]
 > **What is an AI Agent Skill?**  
-> A skill is a lightweight folder containing a `SKILL.md` playbook (YAML frontmatter + step-by-step instructions, checklists, and QA gates). Install it once, and your coding agent follows expert game-dev workflows automatically whenever you ask in plain English or Korean.
+> A skill is a tiny folder containing a `SKILL.md` playbook (YAML frontmatter + step-by-step instructions, checklists, and QA gates). Install it once, and **Claude Code, Antigravity, Cursor, Codex, or Gemini CLI** automatically follows expert game-dev workflows whenever you ask in plain English or Korean.
+
+```mermaid
+flowchart LR
+    A["💬 Plain Prompt<br/>(EN / 한국어)"] --> B["🧠 Agent Picks<br/>Matching SKILL.md"]
+    B --> C["🛠️ Build & Tune<br/>(Design · Rig · Shader · UI)"]
+    C --> D["🔍 Critic & QA Gate<br/>(Screenshot · Combat · License)"]
+    D --> E["🚀 Ready to Ship<br/>(Build · Store Copy · NOTICE)"]
+```
 
 ---
 
@@ -14,26 +35,26 @@ An open-source, **bilingual (English & Korean)** collection of reusable **AI Age
 ### 1. Install all 9 built-in game skills
 
 ```bash
-# Replace <owner> with your GitHub username or org after publishing
-npx skills add <owner>/game-agent-skills
+npx skills add johunsang/game-agent-skills
 ```
 
 Install a **single skill** only:
 
 ```bash
-npx skills add <owner>/game-agent-skills --skill game-combat-feel-qa
+npx skills add johunsang/game-agent-skills --skill game-combat-feel-qa
 ```
 
-Install **globally** for all projects (or copy manually):
+Install **globally** for all projects, or copy manually:
 
 ```bash
 # Option A: CLI global install
-npx skills add <owner>/game-agent-skills --global
+npx skills add johunsang/game-agent-skills --global
 
-# Option B: Manual copy (works offline with a cloned repo)
-cp -r skills/* ~/.agents/skills/    # Shared (Antigravity / Codex / multi-agent)
-# or: cp -r skills/* ~/.claude/skills/   # Claude Code
-# or: cp -r skills/* ~/.cursor/skills/   # Cursor
+# Option B: Manual clone & copy
+git clone https://github.com/johunsang/game-agent-skills.git
+cp -r game-agent-skills/skills/* ~/.agents/skills/    # Shared (Antigravity / Codex / multi-agent)
+# or: cp -r game-agent-skills/skills/* ~/.claude/skills/   # Claude Code
+# or: cp -r game-agent-skills/skills/* ~/.cursor/skills/   # Cursor
 ```
 
 ### 2. Use it in plain language (no extra commands needed)
@@ -85,7 +106,7 @@ Every built-in skill is original, MIT-licensed, dependency-free, and includes **
 
 ## 🌐 Curated Open-Source Skills & Tools Catalog
 
-We also maintain a curated, license-checked directory of external open-source tools (shared AI skills, Unreal/pixel skills, 3D animation/character pipelines, web shaders, and reference-only repos):
+We also maintain a curated, license-checked directory of **27** external open-source tools (shared AI skills, Unreal/pixel skills, 3D animation/character pipelines, web shaders, and reference-only repos):
 
 - **English**: [`docs/SKILLS_CATALOG.en.md`](docs/SKILLS_CATALOG.en.md)
 - **한국어**: [`docs/SKILLS_CATALOG.ko.md`](docs/SKILLS_CATALOG.ko.md)
@@ -95,6 +116,9 @@ Highlights include **Emil Kowalski Skills**, **Impeccable**, **no-ai-slop**, **d
 ---
 
 ## 🚦 Commercial Game License Traffic-Light Guide
+
+> [!IMPORTANT]
+> Always check third-party licenses **and** bundled dataset/model terms before shipping a paid game. A repo marked `MIT` can still reference a restricted preprocessing model or dataset.
 
 | Signal | License Type | Commercial Game Rule |
 |---|---|---|

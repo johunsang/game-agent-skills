@@ -1,11 +1,32 @@
-# 🎮 Game Agent Skills (AI 에이전트 전용 게임 스킬 모음집)
+<div align="center">
 
-[English](README.md) | [한국어](README.ko.md)
+# 🎮 Game Agent Skills
 
-게임 개발에 특화된 **오픈소스 한·영(English & 한국어) AI 에이전트 스킬 모음집**입니다. **Claude Code, Antigravity, Cursor, Codex, Gemini CLI** 등 `SKILL.md` 매뉴얼을 읽는 모든 AI 에이전트에서 바로 사용할 수 있습니다.
+**게임 개발을 위한 오픈소스 한·영(한국어 & English) AI 에이전트 전용 스킬 모음집**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](LICENSE)
+[![내장 스킬](https://img.shields.io/badge/내장%20스킬-9종-3b82f6.svg?style=flat-square)](#-내장-게임-ai-스킬-9종-100-자체-제작--mit)
+[![외부 큐레이션](https://img.shields.io/badge/외부%20오픈소스-27개-f59e0b.svg?style=flat-square)](docs/SKILLS_CATALOG.ko.md)
+[![지원 언어](https://img.shields.io/badge/언어-한국어%20%7C%20EN-8b5cf6.svg?style=flat-square)](README.md)
+[![호환 에이전트](https://img.shields.io/badge/Agents-Claude%20Code%20%C2%B7%20Antigravity%20%C2%B7%20Cursor%20%C2%B7%20Codex-111827.svg?style=flat-square)](#-1분-빠른-시작-초보자도-그대로-따라-하기)
+
+[**English**](README.md) · [**한국어 가이드**](README.ko.md) · [**외부 목록 (KO)**](docs/SKILLS_CATALOG.ko.md) · [**External Catalog (EN)**](docs/SKILLS_CATALOG.en.md) · [**기여 가이드**](CONTRIBUTING.md)
+
+</div>
+
+---
+
+> [!TIP]
 > **AI 에이전트 스킬(Skill)이란?**  
-> `SKILL.md` 작업 설명서(YAML 머리말 + 단계별 절차 + 체크리스트 + QA 기준)가 들어 있는 가벼운 폴더입니다. 한 번 설치해 두면 복잡한 프롬프트를 매번 길게 쓰지 않아도, 평소 말투로 *"이 스킬 써서 해줘"*라고 말할 때 AI가 전문가 순서대로 작업합니다.
+> `SKILL.md` 작업 설명서(YAML 머리말 + 단계별 절차 + 체크리스트 + QA 기준)가 들어 있는 가벼운 폴더입니다. 한 번 설치해 두면 복잡한 프롬프트를 매번 길게 쓰지 않아도, **Claude Code, Antigravity, Cursor, Codex, Gemini CLI**에 평소 말투로 요청할 때 AI가 전문가 순서대로 작업합니다.
+
+```mermaid
+flowchart LR
+    A["💬 자연어 요청<br/>(한국어 / English)"] --> B["🧠 맞는 SKILL.md<br/>자동 선택"]
+    B --> C["🛠️ 설계 · 제작<br/>(루프 · 모션 · 셰이더 · UI)"]
+    C --> D["🔍 비평 & QA 검문<br/>(스크린샷 · 전투 · 라이선스)"]
+    D --> E["🚀 출시 준비 완료<br/>(빌드 · 스토어 문구 · NOTICE)"]
+```
 
 ---
 
@@ -14,26 +35,26 @@
 ### 1. 내장 게임 스킬 9종 한 번에 설치하기
 
 ```bash
-# GitHub 공개 후 <owner> 부분을 본인 계정/조직 이름으로 바꾸세요
-npx skills add <owner>/game-agent-skills
+npx skills add johunsang/game-agent-skills
 ```
 
 원하는 **스킬 1개만** 골라 설치하기:
 
 ```bash
-npx skills add <owner>/game-agent-skills --skill game-combat-feel-qa
+npx skills add johunsang/game-agent-skills --skill game-combat-feel-qa
 ```
 
 **전역(모든 프로젝트 공용)** 설치 또는 수동 복사:
 
 ```bash
 # 방법 A: CLI 전역 설치
-npx skills add <owner>/game-agent-skills --global
+npx skills add johunsang/game-agent-skills --global
 
 # 방법 B: 저장소 클론 후 직접 복사
-cp -r skills/* ~/.agents/skills/    # 공용 (Antigravity / Codex / 멀티 에이전트)
-# 또는: cp -r skills/* ~/.claude/skills/   # Claude Code
-# 또는: cp -r skills/* ~/.cursor/skills/   # Cursor
+git clone https://github.com/johunsang/game-agent-skills.git
+cp -r game-agent-skills/skills/* ~/.agents/skills/    # 공용 (Antigravity / Codex / 멀티 에이전트)
+# 또는: cp -r game-agent-skills/skills/* ~/.claude/skills/   # Claude Code
+# 또는: cp -r game-agent-skills/skills/* ~/.cursor/skills/   # Cursor
 ```
 
 ### 2. 채팅창에서 편하게 쓰기 (코딩 명령 불필요)
@@ -85,7 +106,7 @@ game-license-auditor로 이 게임에 들어갈 오픈소스 코드, 3D 에셋, 
 
 ## 🌐 외부 오픈소스 스킬 & 게임 도구 큐레이션 목록
 
-공용 AI 스킬, 엔진 특화 스킬, 3D 애니메이션·인물 도구, 웹 셰이더, 참고 전용 저장소를 라이선스 기준으로 깔끔하게 분류한 문서입니다.
+공용 AI 스킬, 엔진 특화 스킬, 3D 애니메이션·인물 도구, 웹 셰이더, 참고 전용 저장소 **27개**를 라이선스 기준으로 깔끔하게 분류한 문서입니다.
 
 - **한국어**: [`docs/SKILLS_CATALOG.ko.md`](docs/SKILLS_CATALOG.ko.md)
 - **English**: [`docs/SKILLS_CATALOG.en.md`](docs/SKILLS_CATALOG.en.md)
@@ -96,10 +117,13 @@ game-license-auditor로 이 게임에 들어갈 오픈소스 코드, 3D 에셋, 
 
 ## 🚦 상업 게임 라이선스 신호등 읽기
 
+> [!IMPORTANT]
+> 저장소 배지가 `MIT`여도 내부에 쓰인 보조 모델(예: `RMBG-1.4`)이나 학습 데이터(예: Truebones)에 별도 조건이 있을 수 있습니다. 유료 게임 출시 전에는 반드시 코드와 데이터 조건을 따로 확인하세요.
+
 | 표시 | 라이선스 유형 | 파는 게임 사용 기준 |
 |---|---|---|
 | 🟢 **사용 가능** | `MIT`, `Apache-2.0`, `CC0` | 상업 게임에 넣어도 됩니다. 저작권 표시와 라이선스 원문만 `THIRD_PARTY_NOTICES.md` 등에 함께 남기세요. |
-| 🟡 **조건 확인** | `MIT + Commons Clause`, 학습 데이터 조건이 있는 AI 모델 | 배포 전 세부 조건을 꼭 읽으세요. 보통 완성한 게임 안에 포함할 수는 있지만, **부품·도구 자체를 되팔 수는 없습니다**. (예: RMBG-1.4/BRIA·Truebones 등 주의) |
+| 🟡 **조건 확인** | `MIT + Commons Clause`, 학습 데이터 조건이 있는 AI 모델 | 배포 전 세부 조건을 꼭 읽으세요. 보통 완성한 게임 안에 포함할 수는 있지만, **부품·도구 자체를 되팔 수는 없습니다**. |
 | 🔴 **넣지 말 것** | `GPL-3.0`, 사용권 없음, 재사용 금지, 미확인 | 닫힌 상업 게임에 코드나 파일을 직접 넣지 마세요. 아이디어 참고나 구경 용도로만 씁니다. |
 
 ---
